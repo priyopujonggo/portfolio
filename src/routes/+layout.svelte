@@ -1,13 +1,17 @@
 <script lang="ts">
 	import './layout.css';
-	import favicon from '#lib/assets/favicon.svg';
-	import type { LayoutProps } from './$types';
+	import { onMount } from 'svelte';
+	import Bar from '#lib/components/Bar.svelte';
+	import { theme } from '#lib/theme.svelte.js';
 
-	let { children }: LayoutProps = $props();
+	let { children } = $props();
+
+	onMount(() => theme.init());
 </script>
 
-<svelte:head>
-	<link rel="icon" href={favicon} />
-</svelte:head>
-
-{@render children()}
+<div class="flex h-dvh flex-col bg-bg font-mono text-fg">
+	<Bar />
+	<main class="min-h-0 flex-1 overflow-auto p-2">
+		{@render children()}
+	</main>
+</div>

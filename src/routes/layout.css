@@ -1,1 +1,65 @@
 @import 'tailwindcss';
+
+@theme inline {
+	--color-bg: var(--bg);
+	--color-surface: var(--surface);
+	--color-fg: var(--fg);
+	--color-muted: var(--muted);
+	--color-accent: var(--accent);
+	--color-border: var(--border);
+}
+
+:root,
+[data-theme='tokyo-night'] {
+	--bg: #1a1b26;
+	--surface: #24283b;
+	--fg: #c0caf5;
+	--muted: #565f89;
+	--accent: #7aa2f7;
+	--border: #3b4261;
+}
+
+[data-theme='catppuccin'] {
+	--bg: #1e1e2e;
+	--surface: #313244;
+	--fg: #cdd6f4;
+	--muted: #6c7086;
+	--accent: #cba6f7;
+	--border: #45475a;
+}
+
+[data-theme='gruvbox'] {
+	--bg: #282828;
+	--surface: #3c3836;
+	--fg: #ebdbb2;
+	--muted: #928374;
+	--accent: #fabd2f;
+	--border: #504945;
+}
+
+[data-theme='nord'] {
+	--bg: #2e3440;
+	--surface: #3b4252;
+	--fg: #d8dee9;
+	--muted: #616e88;
+	--accent: #88c0d0;
+	--border: #4c566a;
+}
+
+[data-theme='rose-pine'] {
+	--bg: #191724;
+	--surface: #1f1d2e;
+	--fg: #e0def4;
+	--muted: #6e6a86;
+	--accent: #ebbcba;
+	--border: #403d52;
+}
+
+[data-theme='everforest'] {
+	--bg: #2d353b;
+	--surface: #343f44;
+	--fg: #d3c6aa;
+	--muted: #859289;
+	--accent: #a7c080;
+	--border: #475258;
+}
