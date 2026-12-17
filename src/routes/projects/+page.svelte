@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Prompt from '#lib/components/Prompt.svelte';
 	import Window from '#lib/components/Window.svelte';
 	import { profile } from '#lib/data/profile.js';
 	import { projects } from '#lib/data/projects.js';
@@ -18,7 +19,7 @@
 
 <div class="space-y-2">
 	<Window title="~/projects">
-		<p class="text-muted">$ ls --tag={active}</p>
+		<Prompt path="~/projects" cmd="ls --tag={active}" right="{visible.length}/{projects.length}" />
 		<div class="mt-3 flex flex-wrap gap-1" role="group" aria-label="Filter projects by tag">
 			{#each tags as tag (tag)}
 				<button
@@ -33,13 +34,13 @@
 				</button>
 			{/each}
 		</div>
-		<p class="mt-3 text-sm text-muted">{visible.length} of {projects.length} projects</p>
 	</Window>
 
 	<div class="grid gap-2 md:grid-cols-2">
 		{#each visible as project (project.slug)}
 			<Window title="~/projects/{project.slug}">
-				<h2 class="text-lg font-bold text-accent">{project.title}</h2>
+				<Prompt path="~/projects/{project.slug}" cmd="cat README.md" />
+				<h2 class="mt-4 text-lg font-bold text-accent">{project.title}</h2>
 				<p class="text-xs text-muted">{project.client}</p>
 
 				<p class="mt-3 text-sm">{project.summary}</p>

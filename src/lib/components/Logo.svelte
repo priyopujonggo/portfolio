@@ -22,7 +22,7 @@
 </script>
 
 <script lang="ts">
-	let { class: className = '' }: { class?: string } = $props();
+	let { class: className = '', style }: { class?: string; style?: string } = $props();
 </script>
 
 <svg
@@ -31,6 +31,7 @@
 	shape-rendering="crispEdges"
 	aria-hidden="true"
 	class={className}
+	{style}
 >
 	<path {d} />
 </svg>
