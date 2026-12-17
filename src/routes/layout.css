@@ -9,8 +9,61 @@
 	--color-border: var(--border);
 }
 
+html {
+	color-scheme: dark;
+	background-color: var(--bg);
+}
+
+/*
+ * Wallpaper: lingkaran konsentris + glow aksen + grid titik, semuanya diturunkan
+ * dari warna tema, jadi otomatis ikut berubah saat tema diganti.
+ * Gambar sendiri: taruh di static/wallpapers/<id-tema>.jpg (mis. tokyo-night.jpg).
+ * File itu otomatis dipakai lewat --wallpaper di tiap blok tema; selama file
+ * belum ada, wallpaper buatan CSS ini yang tampil.
+ */
+.wallpaper {
+	background-color: var(--bg);
+	background-image:
+		var(--wallpaper, none),
+		repeating-radial-gradient(
+			circle at 82% 118%,
+			transparent 0 7rem,
+			color-mix(in srgb, var(--accent) 26%, transparent) 7rem calc(7rem + 2px),
+			transparent calc(7rem + 2px) 8.5rem
+		),
+		radial-gradient(
+			70rem 45rem at 10% 0%,
+			color-mix(in srgb, var(--accent) 38%, transparent),
+			transparent
+		),
+		radial-gradient(
+			55rem 45rem at 100% 100%,
+			color-mix(in srgb, var(--accent) 16%, transparent),
+			transparent
+		),
+		radial-gradient(
+			circle at 1px 1px,
+			color-mix(in srgb, var(--fg) 12%, transparent) 1px,
+			transparent 0
+		);
+	background-size:
+		cover,
+		auto,
+		auto,
+		auto,
+		28px 28px;
+	background-position:
+		center,
+		0 0,
+		0 0,
+		0 0,
+		0 0;
+	background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+}
+
 :root,
 [data-theme='tokyo-night'] {
+	--wallpaper: url('/wallpapers/tokyo-night.jpeg');
 	--bg: #1a1b26;
 	--surface: #24283b;
 	--fg: #c0caf5;
@@ -20,6 +73,7 @@
 }
 
 [data-theme='catppuccin'] {
+	--wallpaper: url('/wallpapers/catppuccin.jpeg');
 	--bg: #1e1e2e;
 	--surface: #313244;
 	--fg: #cdd6f4;
@@ -29,6 +83,7 @@
 }
 
 [data-theme='gruvbox'] {
+	--wallpaper: url('/wallpapers/gruvbox.jpeg');
 	--bg: #282828;
 	--surface: #3c3836;
 	--fg: #ebdbb2;
@@ -38,6 +93,7 @@
 }
 
 [data-theme='nord'] {
+	--wallpaper: url('/wallpapers/nord.jpeg');
 	--bg: #2e3440;
 	--surface: #3b4252;
 	--fg: #d8dee9;
@@ -47,15 +103,18 @@
 }
 
 [data-theme='rose-pine'] {
-	--bg: #191724;
-	--surface: #1f1d2e;
-	--fg: #e0def4;
-	--muted: #6e6a86;
-	--accent: #ebbcba;
-	--border: #403d52;
+	color-scheme: light;
+	--wallpaper: url('/wallpapers/rose-pine.jpeg');
+	--bg: #faf4ed;
+	--surface: #fffaf3;
+	--fg: #575279;
+	--muted: #797593;
+	--accent: #286983;
+	--border: #cecacd;
 }
 
 [data-theme='everforest'] {
+	--wallpaper: url('/wallpapers/everforest.jpeg');
 	--bg: #2d353b;
 	--surface: #343f44;
 	--fg: #d3c6aa;
