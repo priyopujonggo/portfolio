@@ -1,4 +1,5 @@
 <script lang="ts">
+	import NeofetchTerminal from '#lib/components/NeofetchTerminal.svelte';
 	import AsciiArt from '#lib/components/AsciiArt.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import Prompt from '#lib/components/Prompt.svelte';
@@ -6,14 +7,21 @@
 	import { profile } from '#lib/data/profile.js';
 	import { allSkills } from '#lib/data/stack.js';
 
-	// Gaya "ANSI Shadow" (figlet), seperti header dashboard LazyVim.
+	// Gaya "ANSI Shadow" (figlet), seperti header dashboard LazyVim. Dua kata disusun bertumpuk.
 	const banner = [
 		'██████╗ ██████╗ ██╗██╗   ██╗ ██████╗',
 		'██╔══██╗██╔══██╗██║╚██╗ ██╔╝██╔═══██╗',
 		'██████╔╝██████╔╝██║ ╚████╔╝ ██║   ██║',
 		'██╔═══╝ ██╔══██╗██║  ╚██╔╝  ██║   ██║',
 		'██║     ██║  ██║██║   ██║   ╚██████╔╝',
-		'╚═╝     ╚═╝  ╚═╝╚═╝   ╚═╝    ╚═════╝'
+		'╚═╝     ╚═╝  ╚═╝╚═╝   ╚═╝    ╚═════╝',
+		'',
+		'██████╗ ██╗   ██╗     ██╗ ██████╗ ███╗   ██╗ ██████╗  ██████╗  ██████╗',
+		'██╔══██╗██║   ██║     ██║██╔═══██╗████╗  ██║██╔════╝ ██╔════╝ ██╔═══██╗',
+		'██████╔╝██║   ██║     ██║██║   ██║██╔██╗ ██║██║  ███╗██║  ███╗██║   ██║',
+		'██╔═══╝ ██║   ██║██   ██║██║   ██║██║╚██╗██║██║   ██║██║   ██║██║   ██║',
+		'██║     ╚██████╔╝╚█████╔╝╚██████╔╝██║ ╚████║╚██████╔╝╚██████╔╝╚██████╔╝',
+		'╚═╝      ╚═════╝  ╚════╝  ╚═════╝ ╚═╝  ╚═══╝ ╚═════╝  ╚═════╝  ╚═════╝'
 	];
 </script>
 
@@ -24,14 +32,14 @@
 <div class="grid gap-4 lg:grid-cols-2">
 	<Window title="~/whoami" class="lg:col-span-2">
 		<Prompt path="~" cmd="whoami" right={profile.years} />
-		<h1 class="sr-only">{profile.name}</h1>
-		<AsciiArt lines={banner} class="mt-6 w-full max-w-xl text-accent" />
-		<p class="mt-6 text-lg">{profile.role} · {profile.years}</p>
-		<p class="mt-2 max-w-2xl text-muted">{profile.tagline}</p>
-		<p class="mt-4 text-sm text-muted">
-			<span class="text-accent">●</span>
-			{profile.status}
-		</p>
+		<div class="mt-6 grid items-center gap-8 lg:grid-cols-[minmax(0,44rem)_1fr]">
+			<div>
+				<h1 class="sr-only">{profile.name}</h1>
+				<AsciiArt lines={banner} class="w-full text-accent" />
+				<p class="mt-6 text-lg">{profile.role} · {profile.years}</p>
+			</div>
+			<NeofetchTerminal />
+		</div>
 	</Window>
 
 	<Window title="~/stack">

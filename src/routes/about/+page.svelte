@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Icon from '#lib/components/Icon.svelte';
-	import Logo from '#lib/components/Logo.svelte';
+	import Prompt from '#lib/components/Prompt.svelte';
+	import AnimatedLogo from '#lib/components/AnimatedLogo.svelte';
 	import { profile } from '#lib/data/profile.js';
 	import { stack, type Level } from '#lib/data/stack.js';
 	import { theme, themes } from '#lib/theme.svelte.js';
@@ -32,10 +33,10 @@
 		class="w-full max-w-4xl border-2 border-accent bg-bg/90 p-5 shadow-2xl backdrop-blur-sm md:p-8"
 	>
 		<h1 class="sr-only">About {profile.name}</h1>
-		<p class="mb-5 text-sm text-muted">$ fastfetch</p>
+		<div class="mb-5"><Prompt path="~" cmd="fastfetch" /></div>
 
 		<div class="flex flex-col gap-8 md:flex-row md:items-start">
-			<Logo class="size-28 shrink-0 self-center text-accent md:size-44" />
+			<AnimatedLogo class="size-28 shrink-0 self-center text-accent md:size-44" />
 
 			<div class="min-w-0 flex-1 space-y-4">
 				<fieldset class="border border-border px-4 pt-1 pb-3">

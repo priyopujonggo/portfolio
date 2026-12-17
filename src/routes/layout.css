@@ -14,6 +14,31 @@ html {
 	background-color: var(--bg);
 }
 
+* {
+	scrollbar-width: thin;
+	scrollbar-color: var(--accent) var(--surface);
+}
+
+*::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+	background: var(--surface);
+	border-left: 1px solid var(--border);
+}
+
+*::-webkit-scrollbar-thumb {
+	background: color-mix(in srgb, var(--accent) 78%, transparent);
+	border: 1px solid var(--surface);
+	border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+	background: var(--accent);
+}
+
 /*
  * Wallpaper: lingkaran konsentris + glow aksen + grid titik, semuanya diturunkan
  * dari warna tema, jadi otomatis ikut berubah saat tema diganti.
@@ -121,4 +146,39 @@ html {
 	--muted: #859289;
 	--accent: #a7c080;
 	--border: #475258;
+}
+
+/* Animasi: jendela muncul bergantian, transisi halaman berupa fade pendek. */
+@keyframes win-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px) scale(0.99);
+	}
+}
+
+.win-in {
+	animation: win-in 0.35s ease-out backwards;
+}
+
+.win-in:nth-child(2) {
+	animation-delay: 0.08s;
+}
+
+.win-in:nth-child(3) {
+	animation-delay: 0.16s;
+}
+
+.win-in:nth-child(n + 4) {
+	animation-delay: 0.24s;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.18s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.win-in {
+		animation: none;
+	}
 }

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Icon from '#lib/components/Icon.svelte';
+	import Prompt from '#lib/components/Prompt.svelte';
 	import Window from '#lib/components/Window.svelte';
 	import { profile } from '#lib/data/profile.js';
 
@@ -22,9 +23,9 @@
 
 <div class="mx-auto max-w-2xl">
 	<Window title="~/contact">
-		<p class="text-muted">$ cat contact.txt</p>
+		<Prompt path="~/contact" cmd="cat contact.txt" />
 
-		<h1 class="mt-2 text-3xl font-bold text-accent">Let's talk</h1>
+		<h1 class="mt-5 text-3xl font-bold text-accent">Let's talk</h1>
 		<p class="mt-2">
 			{profile.status}. Also open to freelance projects and conversations about the web.
 		</p>

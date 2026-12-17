@@ -158,6 +158,26 @@ export const icons = {
 	calendar: {
 		title: 'Calendar',
 		path: 'M7 2h2v3H7V2zm8 0h2v3h-2V2zM4 4h2v2h8V4h2v2h4v14H4V4zm2 6v8h12v-8H6zm2 2h3v2H8v-2zm5 0h3v2h-3v-2zm-5 4h3v2H8v-2zm5 0h3v2h-3v-2z'
+	},
+	home: {
+		title: 'Home',
+		path: 'M12 3 2 12h3v9h5v-6h4v6h5v-9h3z'
+	},
+	user: {
+		title: 'About',
+		path: 'M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z'
+	},
+	folder: {
+		title: 'Projects',
+		path: 'M2 4h7l2 3h11v13H2z'
+	},
+	palette: {
+		title: 'Theme',
+		path: 'M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.3-.5-.8-.5-1.2 0-1.1.9-2 2-2H17a5 5 0 0 0 5-5c0-4.4-4.5-8.5-10-8.5zM6.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z'
+	},
+	monitor: {
+		title: 'Desktop',
+		path: 'M2 4h20v13h-8v2h3v2H7v-2h3v-2H2z'
 	}
 } as const;
 
