@@ -3,6 +3,7 @@
 	import { onNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import Bar from '#lib/components/Bar.svelte';
+	import Dock from '#lib/components/Dock.svelte';
 	import Menu from '#lib/components/Menu.svelte';
 	import Shortcuts from '#lib/components/Shortcuts.svelte';
 	import ThemePicker from '#lib/components/ThemePicker.svelte';
@@ -38,10 +39,5 @@
 	<main class="min-h-0 flex-1 overflow-auto p-2">
 		{@render children()}
 	</main>
-	<footer
-		class="flex h-7 shrink-0 items-center justify-center border-t border-border/60 bg-bg/80 px-3 text-[10px] tracking-wide text-muted backdrop-blur"
-	>
-		<span class="border-r border-border/60 pr-2 text-accent">©</span>
-		<span class="pl-2">2026 Priyo Pujonggo · All rights reserved.</span>
-	</footer>
+	<Dock />
 </div>

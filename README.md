@@ -1,56 +1,90 @@
-# sv
+# Priyo Pujonggo — Portfolio
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A personal portfolio styled like an [Omarchy](https://omarchy.org) desktop: a top bar with workspaces, terminal-style tiled windows, a bottom dock, and a theme picker.
 
-## Creating a project
+**Live:** https://priyo.pujonggo.workers.dev/
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Tech stack
+
+SvelteKit (Svelte 5) · Bun · Tailwind CSS v4 · `adapter-static` · Cloudflare Workers (static assets)
+
+## Screenshots
+
+### Pages
+
+| Home | About |
+| --- | --- |
+| ![Home](docs/screenshots/home.png) | ![About](docs/screenshots/about.png) |
+
+| Projects | Contact |
+| --- | --- |
+| ![Projects](docs/screenshots/projects.png) | ![Contact](docs/screenshots/contact.png) |
+
+| Desktop (empty workspace) | 404 |
+| --- | --- |
+| ![Desktop](docs/screenshots/desktop.png) | ![404](docs/screenshots/404.png) |
+
+### Menus and popovers
+
+| Navigation menu (`m`) | Theme picker (`t`) |
+| --- | --- |
+| ![Menu](docs/screenshots/menu.png) | ![Theme picker](docs/screenshots/theme-picker.png) |
+
+| Calendar | World clock |
+| --- | --- |
+| ![Calendar](docs/screenshots/calendar.png) | ![World clock](docs/screenshots/world-clock.png) |
+
+### Themes
+
+| Tokyo Night | Catppuccin |
+| --- | --- |
+| ![Tokyo Night](docs/screenshots/theme-tokyo-night.png) | ![Catppuccin](docs/screenshots/theme-catppuccin.png) |
+
+| Gruvbox | Nord |
+| --- | --- |
+| ![Gruvbox](docs/screenshots/theme-gruvbox.png) | ![Nord](docs/screenshots/theme-nord.png) |
+
+| Rosé Pine (light) | Everforest |
+| --- | --- |
+| ![Rose Pine](docs/screenshots/theme-rose-pine.png) | ![Everforest](docs/screenshots/theme-everforest.png) |
+
+| Synthwave '84 | Vesper |
+| --- | --- |
+| ![Synthwave '84](docs/screenshots/theme-synthwave.png) | ![Vesper](docs/screenshots/theme-vesper.png) |
+
+| Flexoki Light | |
+| --- | --- |
+| ![Flexoki Light](docs/screenshots/theme-flexoki-light.png) | |
+
+### Mobile
+
+<img src="docs/screenshots/mobile-home.png" alt="Mobile home" width="280" />
+
+## Keyboard shortcuts
+
+| Key | Action |
+| --- | --- |
+| `1`–`5` | Switch workspace (Home, About, Projects, Contact, Desktop) |
+| `m` | Open the navigation menu |
+| `t` | Open the theme picker |
+| `Shift` + `T` | Next theme |
+
+## Local development
 
 ```sh
-# create a new project
-npx sv create my-app
+bun install
+bun run dev        # http://localhost:5173
+bun run check      # type check
+bun run lint       # prettier + eslint
+bun run build      # static output in ./build
 ```
 
-To recreate this project with the same configuration:
+## Adding a theme
 
-```sh
-# recreate this project
-bun x sv@1.10.0 create --template minimal --types ts --add prettier eslint tailwindcss="plugins:none" --install bun portfolio
-```
+1. Add an entry to the `themes` array in `src/lib/theme.svelte.ts`.
+2. Add a `[data-theme='id']` block in `src/routes/layout.css` (`--bg --surface --fg --muted --accent --border`, optional `--wallpaper`).
+3. Put the wallpaper at `static/wallpapers/<id>.jpeg`.
 
-## Adding features
+## Deployment
 
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Built and deployed with Cloudflare Workers Builds from GitHub (build command `bun run build`, output directory `build`). Every push to the main branch triggers a new deploy.

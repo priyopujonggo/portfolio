@@ -4,7 +4,10 @@ export const themes = [
 	{ id: 'gruvbox', name: 'Gruvbox' },
 	{ id: 'nord', name: 'Nord' },
 	{ id: 'rose-pine', name: 'Rosé Pine' },
-	{ id: 'everforest', name: 'Everforest' }
+	{ id: 'everforest', name: 'Everforest' },
+	{ id: 'synthwave', name: "Synthwave '84" },
+	{ id: 'vesper', name: 'Vesper' },
+	{ id: 'flexoki-light', name: 'Flexoki Light' }
 ] as const;
 
 export type ThemeId = (typeof themes)[number]['id'];
