@@ -133,6 +133,9 @@
 					<li class="px-2 py-2 text-sm text-muted">No matches</li>
 				{/each}
 			</ul>
+			<p class="mt-1 border-t border-border px-2 pt-2 text-[10px] text-muted">
+				<span class="text-accent">©</span> 2026 Priyo Pujonggo · All rights reserved.
+			</p>
 		</div>
 	</div>
 {/if}

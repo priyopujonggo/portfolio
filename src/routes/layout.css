@@ -148,6 +148,37 @@ html {
 	--border: #475258;
 }
 
+[data-theme='synthwave'] {
+	--wallpaper: url('/wallpapers/synthwave.jpeg');
+	--bg: #262335;
+	--surface: #2a2139;
+	--fg: #e4e0f0;
+	--muted: #8f8aaf;
+	--accent: #ff7edb;
+	--border: #495495;
+}
+
+[data-theme='vesper'] {
+	--wallpaper: url('/wallpapers/vesper.jpeg');
+	--bg: #101010;
+	--surface: #181818;
+	--fg: #ededed;
+	--muted: #858585;
+	--accent: #ffc799;
+	--border: #343434;
+}
+
+[data-theme='flexoki-light'] {
+	color-scheme: light;
+	--wallpaper: url('/wallpapers/flexoki-light.jpeg');
+	--bg: #fffcf0;
+	--surface: #f2f0e5;
+	--fg: #100f0f;
+	--muted: #6f6e69;
+	--accent: #bc5215;
+	--border: #cecdc3;
+}
+
 /* Animasi: jendela muncul bergantian, transisi halaman berupa fade pendek. */
 @keyframes win-in {
 	from {
