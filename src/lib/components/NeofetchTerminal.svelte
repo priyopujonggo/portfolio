@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import AsciiArt from '#lib/components/AsciiArt.svelte';
 	import Logo from '#lib/components/Logo.svelte';
 	import { profile } from '#lib/data/profile.js';
 	import { projects } from '#lib/data/projects.js';
@@ -23,6 +24,23 @@
 		{ label: 'Shell', value: 'TypeScript' },
 		{ label: 'Theme', value: themeName }
 	]);
+
+	// ANSI Shadow (figlet) banner, stacked in two words.
+	const banner = [
+		'██████╗ ██████╗ ██╗██╗   ██╗ ██████╗',
+		'██╔══██╗██╔══██╗██║╚██╗ ██╔╝██╔═══██╗',
+		'██████╔╝██████╔╝██║ ╚████╔╝ ██║   ██║',
+		'██╔═══╝ ██╔══██╗██║  ╚██╔╝  ██║   ██║',
+		'██║     ██║  ██║██║   ██║   ╚██████╔╝',
+		'╚═╝     ╚═╝  ╚═╝╚═╝   ╚═╝    ╚═════╝',
+		'',
+		'██████╗ ██╗   ██╗     ██╗ ██████╗ ███╗   ██╗ ██████╗  ██████╗  ██████╗',
+		'██╔══██╗██║   ██║     ██║██╔═══██╗████╗  ██║██╔════╝ ██╔════╝ ██╔═══██╗',
+		'██████╔╝██║   ██║     ██║██║   ██║██╔██╗ ██║██║  ███╗██║  ███╗██║   ██║',
+		'██╔═══╝ ██║   ██║██   ██║██║   ██║██║╚██╗██║██║   ██║██║   ██║██║   ██║',
+		'██║     ╚██████╔╝╚█████╔╝╚██████╔╝██║ ╚████║╚██████╔╝╚██████╔╝╚██████╔╝',
+		'╚═╝      ╚═════╝  ╚════╝  ╚═════╝ ╚═╝  ╚═══╝ ╚═════╝  ╚═════╝  ╚═════╝'
+	];
 
 	const swatches = ['bg-accent', 'bg-fg', 'bg-muted', 'bg-border', 'bg-surface', 'bg-bg'];
 
@@ -96,7 +114,8 @@
 	</p>
 
 	{#if rows > 0}
-		<div class="mt-3 flex gap-6">
+		<AsciiArt lines={banner} class="mt-4 w-full text-accent" />
+		<div class="mt-5 flex gap-6">
 			<Logo
 				class="hidden size-[13.25em] shrink-0 text-accent transition-[clip-path] duration-100 sm:block"
 				style="clip-path: inset(0 0 {100 - (rows / rowCount) * 100}% 0)"

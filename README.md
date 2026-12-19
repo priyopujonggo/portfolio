@@ -12,49 +12,49 @@ SvelteKit (Svelte 5) · Bun · Tailwind CSS v4 · `adapter-static` · Cloudflare
 
 ### Pages
 
-| Home | About |
-| --- | --- |
+| Home                               | About                                |
+| ---------------------------------- | ------------------------------------ |
 | ![Home](docs/screenshots/home.png) | ![About](docs/screenshots/about.png) |
 
-| Projects | Contact |
-| --- | --- |
+| Projects                                   | Contact                                  |
+| ------------------------------------------ | ---------------------------------------- |
 | ![Projects](docs/screenshots/projects.png) | ![Contact](docs/screenshots/contact.png) |
 
-| Desktop (empty workspace) | 404 |
-| --- | --- |
+| Desktop (empty workspace)                | 404                              |
+| ---------------------------------------- | -------------------------------- |
 | ![Desktop](docs/screenshots/desktop.png) | ![404](docs/screenshots/404.png) |
 
 ### Menus and popovers
 
-| Navigation menu (`m`) | Theme picker (`t`) |
-| --- | --- |
+| Navigation menu (`m`)              | Theme picker (`t`)                                 |
+| ---------------------------------- | -------------------------------------------------- |
 | ![Menu](docs/screenshots/menu.png) | ![Theme picker](docs/screenshots/theme-picker.png) |
 
-| Calendar | World clock |
-| --- | --- |
+| Calendar                                   | World clock                                      |
+| ------------------------------------------ | ------------------------------------------------ |
 | ![Calendar](docs/screenshots/calendar.png) | ![World clock](docs/screenshots/world-clock.png) |
 
 ### Themes
 
-| Tokyo Night | Catppuccin |
-| --- | --- |
+| Tokyo Night                                            | Catppuccin                                           |
+| ------------------------------------------------------ | ---------------------------------------------------- |
 | ![Tokyo Night](docs/screenshots/theme-tokyo-night.png) | ![Catppuccin](docs/screenshots/theme-catppuccin.png) |
 
-| Gruvbox | Nord |
-| --- | --- |
+| Gruvbox                                        | Nord                                     |
+| ---------------------------------------------- | ---------------------------------------- |
 | ![Gruvbox](docs/screenshots/theme-gruvbox.png) | ![Nord](docs/screenshots/theme-nord.png) |
 
-| Rosé Pine (light) | Everforest |
-| --- | --- |
+| Rosé Pine (light)                                  | Everforest                                           |
+| -------------------------------------------------- | ---------------------------------------------------- |
 | ![Rose Pine](docs/screenshots/theme-rose-pine.png) | ![Everforest](docs/screenshots/theme-everforest.png) |
 
-| Synthwave '84 | Vesper |
-| --- | --- |
+| Synthwave '84                                          | Vesper                                       |
+| ------------------------------------------------------ | -------------------------------------------- |
 | ![Synthwave '84](docs/screenshots/theme-synthwave.png) | ![Vesper](docs/screenshots/theme-vesper.png) |
 
-| Flexoki Light | |
-| --- | --- |
-| ![Flexoki Light](docs/screenshots/theme-flexoki-light.png) | |
+| Flexoki Light                                              |     |
+| ---------------------------------------------------------- | --- |
+| ![Flexoki Light](docs/screenshots/theme-flexoki-light.png) |     |
 
 ### Mobile
 
@@ -62,12 +62,12 @@ SvelteKit (Svelte 5) · Bun · Tailwind CSS v4 · `adapter-static` · Cloudflare
 
 ## Keyboard shortcuts
 
-| Key | Action |
-| --- | --- |
-| `1`–`5` | Switch workspace (Home, About, Projects, Contact, Desktop) |
-| `m` | Open the navigation menu |
-| `t` | Open the theme picker |
-| `Shift` + `T` | Next theme |
+| Key           | Action                                                     |
+| ------------- | ---------------------------------------------------------- |
+| `1`–`5`       | Switch workspace (Home, About, Projects, Contact, Desktop) |
+| `m`           | Open the navigation menu                                   |
+| `t`           | Open the theme picker                                      |
+| `Shift` + `T` | Next theme                                                 |
 
 ## Local development
 

@@ -48,11 +48,7 @@
 	}
 </script>
 
-<div
-	class="w-84 border-2 border-accent bg-bg p-4 shadow-2xl"
-	role="dialog"
-	aria-label="Calendar"
->
+<div class="w-84 border-2 border-accent bg-bg p-4 shadow-2xl" role="dialog" aria-label="Calendar">
 	<div class="flex items-center justify-center gap-3 text-2xl font-bold text-fg">
 		<Icon name="calendar" decorative class="size-6" />
 		{today.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}
