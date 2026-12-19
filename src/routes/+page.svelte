@@ -1,43 +1,25 @@
 <script lang="ts">
 	import NeofetchTerminal from '#lib/components/NeofetchTerminal.svelte';
-	import AsciiArt from '#lib/components/AsciiArt.svelte';
+	import Diorama3D from '#lib/components/Diorama3D.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import Prompt from '#lib/components/Prompt.svelte';
 	import Window from '#lib/components/Window.svelte';
 	import { profile } from '#lib/data/profile.js';
 	import { allSkills } from '#lib/data/stack.js';
-
-	// Gaya "ANSI Shadow" (figlet), seperti header dashboard LazyVim. Dua kata disusun bertumpuk.
-	const banner = [
-		'██████╗ ██████╗ ██╗██╗   ██╗ ██████╗',
-		'██╔══██╗██╔══██╗██║╚██╗ ██╔╝██╔═══██╗',
-		'██████╔╝██████╔╝██║ ╚████╔╝ ██║   ██║',
-		'██╔═══╝ ██╔══██╗██║  ╚██╔╝  ██║   ██║',
-		'██║     ██║  ██║██║   ██║   ╚██████╔╝',
-		'╚═╝     ╚═╝  ╚═╝╚═╝   ╚═╝    ╚═════╝',
-		'',
-		'██████╗ ██╗   ██╗     ██╗ ██████╗ ███╗   ██╗ ██████╗  ██████╗  ██████╗',
-		'██╔══██╗██║   ██║     ██║██╔═══██╗████╗  ██║██╔════╝ ██╔════╝ ██╔═══██╗',
-		'██████╔╝██║   ██║     ██║██║   ██║██╔██╗ ██║██║  ███╗██║  ███╗██║   ██║',
-		'██╔═══╝ ██║   ██║██   ██║██║   ██║██║╚██╗██║██║   ██║██║   ██║██║   ██║',
-		'██║     ╚██████╔╝╚█████╔╝╚██████╔╝██║ ╚████║╚██████╔╝╚██████╔╝╚██████╔╝',
-		'╚═╝      ╚═════╝  ╚════╝  ╚═════╝ ╚═╝  ╚═══╝ ╚═════╝  ╚═════╝  ╚═════╝'
-	];
 </script>
 
 <svelte:head>
 	<title>{profile.name} — {profile.role}</title>
 </svelte:head>
 
-<div class="grid gap-4 lg:grid-cols-2">
+<div class="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
 	<Window title="~/whoami" class="lg:col-span-2">
 		<Prompt path="~" cmd="whoami" right={profile.years} />
-		<div class="mt-6 grid items-center gap-8 lg:grid-cols-[minmax(0,44rem)_1fr]">
-			<div>
-				<h1 class="sr-only">{profile.name}</h1>
-				<AsciiArt lines={banner} class="w-full text-accent" />
-				<p class="mt-6 text-lg">{profile.role} · {profile.years}</p>
-			</div>
+		<h1 class="sr-only">{profile.name} — {profile.role}</h1>
+		<div
+			class="mt-4 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,46rem)]"
+		>
+			<Diorama3D class="relative min-h-96 lg:min-h-136" />
 			<NeofetchTerminal />
 		</div>
 	</Window>

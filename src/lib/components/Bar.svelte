@@ -122,9 +122,10 @@
 
 	<button
 		onclick={() => (theme.open = true)}
-		class="flex items-center gap-2 justify-self-end text-muted hover:text-accent"
+		class="hidden items-center gap-2 justify-self-end text-muted hover:text-accent sm:flex"
+		aria-label="Choose theme (current: {currentName})"
 	>
-		{currentName}
+		<span class="whitespace-nowrap">{currentName}</span>
 		<kbd class="hidden border border-border px-1 text-xs sm:inline">t</kbd>
 	</button>
 </header>
